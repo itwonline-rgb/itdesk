@@ -137,6 +137,8 @@ cmp -s $ICONS/AppIcon.icns flutter/macos/Runner/AppIcon.icns
 grep -q "8 988 145-44-31" flutter/windows/runner/Runner.rc
 grep -q "8 862 444-44-31" build.py
 grep -q "itwonline.ru" res/rustdesk.desktop
+# Linux: пакет, программа, служба и ярлык называются itdesk (см. .github/itdesk-linux-rename.py).
+python3 .github/itdesk-linux-rename.py
 echo "itdesk branding OK"
 # И печатаем получившиеся строки из config.rs, чтобы их было видно в журнале сборки.
 grep -nE "^pub const (RENDEZVOUS_SERVERS|RS_PUB_KEY)|DEFAULT_SETTINGS: RwLock" $CFG

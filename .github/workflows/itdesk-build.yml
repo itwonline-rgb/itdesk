@@ -1368,8 +1368,8 @@ jobs:
             export CARGO_INCREMENTAL=0
             export DEB_ARCH=${{ matrix.job.deb_arch }}
             python3 ./build.py --flutter --skip-cargo
-            for name in rustdesk*??.deb; do
-              n=${name#rustdesk}; mv "$name" "itdesk${n%%.deb}-${{ matrix.job.arch }}.deb"
+            for name in itdesk*??.deb; do
+              mv "$name" "${name%%.deb}-${{ matrix.job.arch }}.deb"
             done
 
             # rpm package
@@ -1382,8 +1382,8 @@ jobs:
             esac
             HBB=`pwd` rpmbuild ./res/rpm-flutter.spec -bb
             pushd ~/rpmbuild/RPMS/${{ matrix.job.arch }}
-            for name in rustdesk*??.rpm; do
-                n=${name#rustdesk}; mv "$name" /workspace/"itdesk${n%%.rpm}.rpm"
+            for name in itdesk*??.rpm; do
+                mv "$name" /workspace/"${name%%.rpm}.rpm"
             done
 
             # rpm suse package
@@ -1396,8 +1396,8 @@ jobs:
             esac
             HBB=`pwd` rpmbuild ./res/rpm-flutter-suse.spec -bb
             pushd ~/rpmbuild/RPMS/${{ matrix.job.arch }}
-            for name in rustdesk*??.rpm; do
-                n=${name#rustdesk}; mv "$name" /workspace/"itdesk${n%%.rpm}-suse.rpm"
+            for name in itdesk*??.rpm; do
+                mv "$name" /workspace/"${name%%.rpm}-suse.rpm"
             done
 
       - name: Upload itdesk Linux packages
